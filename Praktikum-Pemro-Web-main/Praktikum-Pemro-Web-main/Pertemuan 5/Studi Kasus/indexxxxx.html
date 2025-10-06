@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Checker</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #e0f7fa;
+      font-family: Arial, sans-serif;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 320px;
+    }
+    input {
+      padding: 8px;
+      width: 75%;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-top: 10px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #e68900;
+    }
+    #hasil {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    .icon {
+      font-size: 50px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Weather Checker</h2>
+    <p>Masukkan nama kota untuk cek cuaca</p>
+    <input type="text" id="cityInput" placeholder="Contoh: Surabaya">
+    <br>
+    <button onclick="cekCuaca()">Cek Cuaca</button>
+    <div id="hasil"></div>
+    <div class="icon" id="icon"></div>
+  </div>
+
+  <script>
+    function cekCuaca() {
+      const kota = document.getElementById("cityInput").value;
+      const hasil = document.getElementById("hasil");
+      const icon = document.getElementById("icon");
+
+      // Data dummy suhu (hanya contoh, bukan real API)
+      let suhu = Math.floor(Math.random() * 35) + 15; // acak 15 - 50 °C
+
+      hasil.innerText = `Cuaca di ${kota}: ${suhu}°C`;
+
+      // Tentukan ikon sesuai suhu
+      if (suhu < 20) {
+        icon.innerText = "🌧️"; // dingin/hujan
+      } else if (suhu >= 20 && suhu < 30) {
+        icon.innerText = "⛅"; // berawan
+      } else {
+        icon.innerText = "☀️"; // panas/cerah
+      }
+    }
+  </script>
+</body>
+</html>
